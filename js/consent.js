@@ -171,7 +171,7 @@
         '<div class="cc-panel">' +
           '<div class="cc-head">'+MARK+'<h2 id="cc-mt">Cookie settings</h2>' +
             '<button type="button" class="cc-x" data-cc="close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
-          '<p class="cc-intro">Choose which cookies bfoundr.com may use. You can change this any time from “Cookie settings” at the bottom of every page.</p>' +
+          '<p class="cc-intro">Choose which cookies this site may use. You can change this any time from “Cookie settings” at the bottom of the page.</p>' +
           row("cc-nec","Strictly necessary","Remembers your cookie choice and keeps the site working. Always on.",true,true) +
           row("cc-ana","Analytics","Helps us understand visits (which pages are read and where visitors come from) so we can improve the site."+toolsLine("analytics"),false,c.analytics) +
           row("cc-mkt","Marketing","Lets us measure our ads on Facebook and Instagram and show bfoundr to people who visited."+toolsLine("marketing"),false,c.marketing) +

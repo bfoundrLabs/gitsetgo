@@ -1013,9 +1013,16 @@ body[data-page="gitsetgo"] ::selection{background:#FF6500;color:#fff}
 .sx-ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:36px}
 /* hero: glowing horizon */
 .sx-hero{position:relative;min-height:min(100svh,1000px);display:flex;align-items:center;padding:clamp(120px,15vh,150px) 0 44px;text-align:center;isolation:isolate;overflow:clip;background:#050505}
-.sx-sky{--cx:-14.5vw;--cy:149.1vw;--R:143.6vw;position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:clip}
-/* the horizon is one still gradient: nothing here animates, so it cannot flicker */
-.sx-arc{position:absolute;inset:0;background:radial-gradient(circle at var(--cx) var(--cy),#050505 calc(var(--R) - 90px),#1c0b02 calc(var(--R) - 14px),#5a2602 calc(var(--R) - 2px),#FFE9CF var(--R),#FFC78A calc(var(--R) + 2px),#FF8A2E calc(var(--R) + 7px),#F56200 calc(var(--R) + 20px),#9a3d00 calc(var(--R) + 52px),#4a1d01 calc(var(--R) + 125px),#251002 calc(var(--R) + 280px),#0d0703 calc(var(--R) + 640px))}
+.sx-sky{--cx:-14.5vw;--cy:149.1vw;--R:143.6vw;--a0:0deg;--a1:56deg;--fw:52vw;--fh:18vw;position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:clip}
+/* the horizon is one painted gradient that rises once; then a light travels along its edge.
+   Only transform and opacity animate, so nothing is repainted and it cannot flicker. */
+.sx-rise{position:absolute;inset:0;animation:sxRise 2.6s cubic-bezier(.16,1,.3,1) both}
+@keyframes sxRise{from{opacity:0;transform:translate3d(-5vw,13vw,0)}}
+.sx-flare{position:absolute;left:calc(var(--cx) - var(--fw)/2);top:calc(var(--cy) - var(--fh)/2);width:var(--fw);height:var(--fh);opacity:0;will-change:transform,opacity;
+  background:radial-gradient(closest-side,#fff,rgba(255,214,165,.75) 40%,transparent) center/60% 11% no-repeat,radial-gradient(closest-side,rgba(255,176,98,.9),rgba(255,115,20,.38) 42%,transparent);
+  animation:sxFlare 10s cubic-bezier(.35,.15,.65,.85) 1.4s infinite}
+@keyframes sxFlare{0%{opacity:0;transform:rotate(var(--a0)) translateY(calc(-1*var(--R)))}16%,76%{opacity:1}94%,100%{opacity:0;transform:rotate(var(--a1)) translateY(calc(-1*var(--R)))}}
+.sx-arc{position:absolute;inset:-14vw;background:radial-gradient(circle at calc(var(--cx) + 14vw) calc(var(--cy) + 14vw),#050505 calc(var(--R) - 90px),#1c0b02 calc(var(--R) - 14px),#5a2602 calc(var(--R) - 2px),#FFE9CF var(--R),#FFC78A calc(var(--R) + 2px),#FF8A2E calc(var(--R) + 7px),#F56200 calc(var(--R) + 20px),#9a3d00 calc(var(--R) + 52px),#4a1d01 calc(var(--R) + 125px),#251002 calc(var(--R) + 280px),#0d0703 calc(var(--R) + 640px))}
 .sx-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:160px;background:linear-gradient(transparent,var(--bg));z-index:-1}
 .sx-hero-in{display:flex;flex-direction:column;align-items:center}
 .sx-pill{display:inline-flex;align-items:center;gap:12px;padding:6px 16px 6px 6px;border-radius:100px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);font-size:14px;font-weight:500;color:#eee;transition:background .3s;animation:sxUp 1s var(--ease) both .3s}
@@ -1034,8 +1041,8 @@ body[data-page="gitsetgo"] ::selection{background:#FF6500;color:#fff}
 .sx-dates dd{margin-top:6px;font-size:clamp(22px,2.4vw,34px);font-weight:600;letter-spacing:-.03em}
 .sx-dates .on dd{color:#FF6500}
 @media(max-width:760px){.sx-dates{grid-template-columns:1fr 1fr;row-gap:26px}
-  .sx-sky{--cx:0vw;--cy:218vw;--R:190vw}}
-@media(prefers-reduced-motion:reduce){.sx-pill,.sx-logo,.sx-tagline,.sx-hero .sx-intro,.sx-hero .sx-ctas,.sx-dates-cap,.sx-dates{animation:none}}
+  .sx-sky{--cx:0vw;--cy:218vw;--R:190vw;--a0:-4deg;--a1:36deg;--fw:96vw;--fh:36vw}}
+@media(prefers-reduced-motion:reduce){.sx-flare{display:none}.sx-rise,.sx-pill,.sx-logo,.sx-tagline,.sx-hero .sx-intro,.sx-hero .sx-ctas,.sx-dates-cap,.sx-dates{animation:none}}
 /* sections */
 .sx-sec{padding:clamp(96px,11vw,150px) 0}
 .sx-alt{background:var(--bg2)}
@@ -1165,3 +1172,13 @@ body[data-page="gitsetgo"] ::selection{background:#FF6500;color:#fff}
 .sx .btn:hover .arr{transform:translate(2px,-2px) rotate(-45deg)}
 .sx .btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
 .sx .btn.ghost:hover{color:#080808;box-shadow:inset 0 0 0 1.5px var(--orange)}
+
+/* GitSetGo's own header and footer */
+.hdr .hdr-in .brand{width:168px}
+.hdr .brand img,body.hero-dark .hdr .brand img,body.menu-open .hdr .brand img{filter:none;mix-blend-mode:normal}
+.gs-logo{display:block;width:min(260px,70vw)}
+.gs-logo img{display:block;width:100%;height:auto}
+.gs-ftr .sm{margin-top:20px}
+.gs-ftr .ftr-bot span>a[href="https://bfoundr.com/"]{color:#fff}
+@media(max-width:600px){.hdr .hdr-in .brand{width:150px}}
+@media(min-width:900px){.gs-ftr .ftr-top{grid-template-columns:2fr 1fr 1fr}}

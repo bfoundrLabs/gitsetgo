@@ -13,6 +13,6 @@ Then open http://localhost:5200. It is plain HTML, CSS and JavaScript, so there 
 ## Files
 
 - `index.html`: the page, including the menu and footer
-- `css/style.css`: styles, shared with bfoundr.com
+- `css/style.css`: styles
 - `js/site.js`: menu, countdown, timeline and scroll effects
 - `js/consent.js`: cookie banner and analytics, which only load after a visitor accepts
