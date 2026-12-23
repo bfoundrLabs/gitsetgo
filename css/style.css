@@ -1182,3 +1182,6 @@ body[data-page="gitsetgo"] ::selection{background:#FF6500;color:#fff}
 .gs-ftr .ftr-bot span>a[href="https://bfoundr.com/"]{color:#fff}
 @media(max-width:600px){.hdr .hdr-in .brand{width:150px}}
 @media(min-width:900px){.gs-ftr .ftr-top{grid-template-columns:2fr 1fr 1fr}}
+/* the h1 holds the logo and the tagline */
+.sx-h1{display:flex;flex-direction:column;align-items:center;font:inherit}
+.sx-h1 .sx-logo,.sx-h1 .sx-tagline{display:block}
