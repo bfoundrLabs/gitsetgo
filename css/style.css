@@ -1,5 +1,16 @@
 @font-face{font-family:"Archivo";font-style:normal;font-weight:400 700;font-stretch:100% 125%;font-display:swap;src:url(../assets/fonts/archivo-v1.woff2) format("woff2")}
 @font-face{font-family:"Inter Tight";font-style:normal;font-weight:300 700;font-display:swap;src:url(../assets/fonts/inter-tight-v2.woff2) format("woff2")}
+/* stand-in fonts with the same width, so nothing moves when the real font arrives */
+@font-face{font-family:"Inter Tight fb";src:local("Arial"),local("ArialMT");font-weight:300;size-adjust:89.8%;ascent-override:107.9%;descent-override:26.9%;line-gap-override:0.0%}
+@font-face{font-family:"Inter Tight fb2";src:local("Roboto"),local("Roboto-Regular");font-weight:300;size-adjust:91.6%;ascent-override:105.8%;descent-override:26.3%;line-gap-override:0.0%}
+@font-face{font-family:"Inter Tight fb";src:local("Arial"),local("ArialMT");font-weight:400 500;size-adjust:95.2%;ascent-override:101.8%;descent-override:25.3%;line-gap-override:0.0%}
+@font-face{font-family:"Inter Tight fb2";src:local("Roboto"),local("Roboto-Regular");font-weight:400 500;size-adjust:95.6%;ascent-override:101.3%;descent-override:25.2%;line-gap-override:0.0%}
+@font-face{font-family:"Inter Tight fb";src:local("Arial Bold"),local("Arial-BoldMT");font-weight:600 700;size-adjust:88.9%;ascent-override:109.0%;descent-override:27.1%;line-gap-override:0.0%}
+@font-face{font-family:"Inter Tight fb2";src:local("Roboto Bold"),local("Roboto-Bold");font-weight:600 700;size-adjust:97.4%;ascent-override:99.5%;descent-override:24.8%;line-gap-override:0.0%}
+@font-face{font-family:"Archivo fb";src:local("Arial"),local("ArialMT");font-stretch:100%;size-adjust:98.4%;ascent-override:89.2%;descent-override:21.3%;line-gap-override:0.0%}
+@font-face{font-family:"Archivo fb2";src:local("Roboto"),local("Roboto-Regular");font-stretch:100%;size-adjust:98.9%;ascent-override:88.8%;descent-override:21.2%;line-gap-override:0.0%}
+@font-face{font-family:"Archivo fb";src:local("Arial"),local("ArialMT");font-stretch:125%;size-adjust:125.5%;ascent-override:69.9%;descent-override:16.7%;line-gap-override:0.0%}
+@font-face{font-family:"Archivo fb2";src:local("Roboto"),local("Roboto-Regular");font-stretch:125%;size-adjust:126.1%;ascent-override:69.6%;descent-override:16.7%;line-gap-override:0.0%}
 /* =========================================================
    bfoundr | Be a Founder. Build Beyond Borders.
    Shared stylesheet
@@ -19,7 +30,7 @@
   --pad:clamp(16px,4vw,56px);
   --max:1360px;
   --radius:18px;
-  --font:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --font:"Inter Tight","Inter Tight fb","Inter Tight fb2","Helvetica Neue",Helvetica,Arial,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:#080808;overscroll-behavior-y:none}
@@ -1003,7 +1014,7 @@ html.pt-in::after{content:none}
 .gsg-27{font-style:normal;color:#FF6500}
 body[data-page="gitsetgo"]{--orange:#FF6500;--red:#FF6500;background:#080808}
 body[data-page="gitsetgo"] ::selection{background:#FF6500;color:#fff}
-.sx{--r:#FF6500;--bg:#080808;--bg2:#0F0F10;--ln:rgba(255,255,255,.1);--mu:#9A9A9F;background:var(--bg);color:#fff;overflow:clip;font-family:"Archivo","Inter Tight",Helvetica,Arial,sans-serif}
+.sx{--r:#FF6500;--bg:#080808;--bg2:#0F0F10;--ln:rgba(255,255,255,.1);--mu:#9A9A9F;background:var(--bg);color:#fff;overflow:clip;font-family:"Archivo","Archivo fb","Archivo fb2","Inter Tight",Helvetica,Arial,sans-serif}
 .sx .wrap{position:relative;z-index:1}
 .sx-label{display:inline-flex;align-items:center;gap:10px;font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
 .sx-label::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--r)}
