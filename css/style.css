@@ -1,3 +1,5 @@
+@font-face{font-family:"Archivo";font-style:normal;font-weight:400 700;font-stretch:100% 125%;font-display:swap;src:url(../assets/fonts/archivo-v1.woff2) format("woff2")}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:300 700;font-display:swap;src:url(../assets/fonts/inter-tight-v2.woff2) format("woff2")}
 /* =========================================================
    bfoundr | Be a Founder. Build Beyond Borders.
    Shared stylesheet
@@ -1025,17 +1027,18 @@ body[data-page="gitsetgo"] ::selection{background:#FF6500;color:#fff}
 .sx-arc{position:absolute;inset:-14vw;background:radial-gradient(circle at calc(var(--cx) + 14vw) calc(var(--cy) + 14vw),#050505 calc(var(--R) - 90px),#1c0b02 calc(var(--R) - 14px),#5a2602 calc(var(--R) - 2px),#FFE9CF var(--R),#FFC78A calc(var(--R) + 2px),#FF8A2E calc(var(--R) + 7px),#F56200 calc(var(--R) + 20px),#9a3d00 calc(var(--R) + 52px),#4a1d01 calc(var(--R) + 125px),#251002 calc(var(--R) + 280px),#0d0703 calc(var(--R) + 640px))}
 .sx-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:160px;background:linear-gradient(transparent,var(--bg));z-index:-1}
 .sx-hero-in{display:flex;flex-direction:column;align-items:center}
-.sx-pill{display:inline-flex;align-items:center;gap:12px;padding:6px 16px 6px 6px;border-radius:100px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);font-size:14px;font-weight:500;color:#eee;transition:background .3s;animation:sxUp 1s var(--ease) both .3s}
+.sx-pill{display:inline-flex;align-items:center;gap:12px;padding:6px 16px 6px 6px;border-radius:100px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);font-size:14px;font-weight:500;color:#eee;transition:background .3s;animation:sxSlide .7s var(--ease) both}
 .sx-pill:hover{background:rgba(255,255,255,.12)}
 .sx-new{padding:3px 11px;border-radius:100px;background:#eee;color:#111;font-size:12.5px;font-weight:600}
-.sx-logo{width:min(800px,86vw);margin:clamp(30px,3.6vw,44px) 0 clamp(20px,2.4vw,28px);animation:sxUp 1.1s var(--ease) both .45s}
+.sx-logo{width:min(800px,86vw);margin:clamp(30px,3.6vw,44px) 0 clamp(20px,2.4vw,28px);animation:sxSlide .7s var(--ease) both}
 .sx-logo img{width:100%;height:auto}
-.sx-tagline{font-size:clamp(28px,3.8vw,56px);line-height:1.08;letter-spacing:-.04em;font-weight:500;color:#fff;animation:sxUp 1.1s var(--ease) both .6s}
-.sx-hero .sx-intro{color:#c9c9cc;margin-top:22px;animation:sxUp 1.1s var(--ease) both .75s}
-.sx-hero .sx-ctas{margin-top:34px;gap:10px;align-items:center;animation:sxUp 1.1s var(--ease) both .9s}
+.sx-tagline{font-size:clamp(28px,3.8vw,56px);line-height:1.08;letter-spacing:-.04em;font-weight:500;color:#fff;animation:sxSlide .7s var(--ease) both .03s}
+.sx-hero .sx-intro{color:#c9c9cc;margin-top:22px;animation:sxSlide .7s var(--ease) both .06s}
+.sx-hero .sx-ctas{margin-top:34px;gap:10px;align-items:center;animation:sxSlide .7s var(--ease) both .09s}
+@keyframes sxSlide{from{transform:translateY(18px)}}
 @keyframes sxUp{from{opacity:0;transform:translateY(24px)}}
-.sx-dates-cap{margin-top:clamp(40px,6.5vh,80px);font-size:14px;color:#a5a5aa;animation:sxUp 1.1s var(--ease) both 1.05s}
-.sx-dates{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;width:100%;margin-top:22px;animation:sxUp 1.1s var(--ease) both 1.15s}
+.sx-dates-cap{margin-top:clamp(40px,6.5vh,80px);font-size:14px;color:#a5a5aa;animation:sxUp .7s var(--ease) both .15s}
+.sx-dates{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;width:100%;margin-top:22px;animation:sxUp .7s var(--ease) both .2s}
 .sx-dates>div{text-align:center}
 .sx-dates dt{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#8d8d92}
 .sx-dates dd{margin-top:6px;font-size:clamp(22px,2.4vw,34px);font-weight:600;letter-spacing:-.03em}
